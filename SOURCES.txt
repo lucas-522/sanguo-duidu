@@ -1,0 +1,44 @@
+语料与处理
+
+罗贯中《三国志演义》，Jian-Lun Huang 录入。底本为古腾堡计划第 23950 号公开电子文本。
+书目  https://www.gutenberg.org/ebooks/23950
+文本  https://www.gutenberg.org/cache/epub/23950/pg23950.txt
+
+本项目中的 data/sanguo.txt 为自行整理的简体分析用数据，保留原回目与正文，
+去掉英文元信息和书尾，合并段内换行，单独标明各回标题，补齐第九十回前的段落分隔。
+使用 opencc-python-reimplemented 0.1.7 的 t2s 配置转换繁简。未对底本逐字校勘。
+繁简转换工具仅用于准备数据，运行本项目不需要安装。
+https://pypi.org/project/opencc-python-reimplemented/0.1.7/
+
+整理文本 SHA-256
+d6d58b9ae305dca71c0834356c52098506d962c64896fde2b578c84d8514e297
+
+陈寿《三国志》（维基文库点校本），维基文库各卷贡献者整理
+https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)
+data/版本链接.txt 列有 65 卷所用版本的永久链接，作者记录可从各卷的历史页面查看。
+卷十一“胡昭，字孔明”、卷三十二《先主传》及卷三十五《诸葛亮传》等引文均出自上述版本。
+“煮酒论英雄”短评还参考了卷三十二“失匕箸”后裴松之注所引《华阳国志》。
+https://zh.wikisource.org/wiki/三國志/卷32
+
+data/records.txt 取各卷的正文段落、引文和评语。去掉导航、分节标题和标成 small 的小字注文，
+整理卷名，移除空白，按上面相同的 t2s 配置转为简体。按网页格式筛选可能有遗漏。
+保留底本的异体字和校勘符号，未逐字改写。程序按 U+3400 到 U+9FFF 范围统计篇幅。
+本项目中该整理文本及其分词版本沿用 CC BY-SA 4.0 许可，署名同上。
+https://creativecommons.org/licenses/by-sa/4.0/
+
+整理文本 SHA-256
+d2e51aff5a29ca9bfc1bc76a02fe102788a520faff571045d18b39ed5b5a1e39
+
+第三方组件
+
+jieba 0.42.1，Sun Junyi，MIT 许可
+https://github.com/fxsjy/jieba
+https://pypi.org/project/jieba/0.42.1/
+vendor/jieba 仅随附精确模式需要的包文件、词典和 finalseg 模块，不含其他扩展功能。
+为兼容较新 Python，三处正则表达式字符串改用原始字符串写法，统计结果已做对照验证。
+完整的上游许可见 vendor/jieba/LICENSE。本项目自写逻辑在 analyze.py、test_analyze.py、
+report.html 与 report.js，词表及修正词另列在 data 目录。
+
+项目讨论、代码编写、文档整理和演示制作使用了 OpenAI Codex 辅助。
+
+课堂演示版另外增加了逐步讲解页，由 Codex 制作。Google Antigravity 辅助实现了浏览器中按词生成计数快照的通用函数 traceTokens。例句来自随附文本，实际分词和全书数据由原 Python 程序生成。
