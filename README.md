@@ -35,3 +35,9 @@ python3 -B -m unittest -v
 “操”“亮”等单字容易误判。程序把部分“操曰”“亮曰”列入[单字待核表](results/单字待核.csv)，不计入主表。统计结果衡量词表命中的提及次数，可能有误判和漏判，不能直接推断人物实际出场次数或作者的褒贬。
 
 语料版本、整理方法和第三方许可见 [SOURCES.txt](SOURCES.txt)。
+
+## 许可范围
+
+`lucas-522` 在本项目中的原创代码、文档和界面设计采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，授权范围和排除对象见许可第 2 条。
+
+此许可不涵盖两部古籍的底本、引文、第三方组件及其受原许可约束的衍生内容。《三国志》维基文库点校本的整理文本和分词版本沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，随附的 jieba 保留 [MIT 许可](vendor/jieba/LICENSE)。网页、文档和演示中引用的材料同样保留各自的权利声明，详见 [语料来源与署名](SOURCES.txt)。
